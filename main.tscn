@@ -31,29 +31,42 @@ offset_bottom = 40.0
 
 [node name="Cycle" type="Button" parent="Controls" unique_id=1994439314]
 layout_mode = 0
-offset_left = 1280.0
+offset_left = 1433.0
 offset_top = 541.0
-offset_right = 1413.0
+offset_right = 1566.0
 offset_bottom = 618.0
+theme_override_font_sizes/font_size = 24
 toggle_mode = true
-text = "♻️"
+text = "♻️ Loop"
 
 [node name="Stop" type="Button" parent="Controls" unique_id=264008089]
 layout_mode = 0
-offset_left = 1138.0
-offset_top = 541.0
-offset_right = 1271.0
-offset_bottom = 618.0
-text = "🚫"
+offset_left = 1433.0
+offset_top = 352.0
+offset_right = 1566.0
+offset_bottom = 429.0
+theme_override_font_sizes/font_size = 24
+text = "⏸️ Pause"
 
 [node name="Play" type="Button" parent="Controls" unique_id=2024583826]
 layout_mode = 0
-offset_left = 1424.0
-offset_top = 541.0
-offset_right = 1557.0
-offset_bottom = 618.0
-text = "▶️"
+offset_left = 1433.0
+offset_top = 275.0
+offset_right = 1566.0
+offset_bottom = 352.0
+theme_override_font_sizes/font_size = 24
+text = "▶️ Play"
+
+[node name="Replay" type="Button" parent="Controls" unique_id=924229998]
+layout_mode = 0
+offset_left = 1433.0
+offset_top = 429.0
+offset_right = 1566.0
+offset_bottom = 506.0
+theme_override_font_sizes/font_size = 24
+text = "🔄 Replay"
 
 [connection signal="toggled" from="Controls/Cycle" to="Video/VideoStreamPlayer" method="_on_cycle_toggled"]
 [connection signal="pressed" from="Controls/Stop" to="Video/VideoStreamPlayer" method="_on_stop_pressed"]
 [connection signal="pressed" from="Controls/Play" to="Video/VideoStreamPlayer" method="_on_play_pressed"]
+[connection signal="pressed" from="Controls/Replay" to="Video/VideoStreamPlayer" method="_on_replay_pressed"]

@@ -2,6 +2,7 @@ extends VideoStreamPlayer
 
 
 func _ready() -> void:
+	stream_position = 0.0
 	paused = true
 	loop = false
 
@@ -22,3 +23,9 @@ func _on_stop_pressed() -> void:
 
 func _on_play_pressed() -> void:
 	paused = false
+
+
+func _on_replay_pressed() -> void:
+	stream_position = 0.0
+	#paused = false
+	play()
