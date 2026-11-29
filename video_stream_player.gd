@@ -9,7 +9,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-func _on_cycle_toggled(toggled_on: bool) -> void:
+
+func _on_loop_toggled(toggled_on: bool) -> void:
 	if toggled_on:
 		paused = false
 		loop = true
@@ -29,3 +30,10 @@ func _on_replay_pressed() -> void:
 	stream_position = 0.0
 	#paused = false
 	play()
+
+
+func _on_mute_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		volume_db = -80
+	else:
+		volume_db = 0
