@@ -1,0 +1,24 @@
+extends VideoStreamPlayer
+
+
+func _ready() -> void:
+	paused = true
+	loop = false
+
+func _process(delta: float) -> void:
+	pass
+
+func _on_cycle_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		paused = false
+		loop = true
+	else:
+		loop = false
+
+
+func _on_stop_pressed() -> void:
+	paused = true
+
+
+func _on_play_pressed() -> void:
+	paused = false

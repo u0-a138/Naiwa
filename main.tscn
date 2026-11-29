@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://c88xar2ifhgqm"]
+
+[ext_resource type="VideoStream" uid="uid://b4vo7sgrxwuqt" path="res://Assets/Naiwa.ogv" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://bm2x377qplei" path="res://video_stream_player.gd" id="2_0xm2m"]
+
+[node name="Node2D" type="Node2D" unique_id=1351239236]
+
+[node name="Video" type="Control" parent="." unique_id=1736980410]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 623.0
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="Video" unique_id=72283723]
+layout_mode = 0
+offset_left = 339.0
+offset_right = 833.0
+offset_bottom = 665.0
+audio_track = 1
+stream = ExtResource("1_ig7tw")
+autoplay = true
+expand = true
+script = ExtResource("2_0xm2m")
+
+[node name="Controls" type="Control" parent="." unique_id=1854649622]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -447.0
+offset_right = -407.0
+offset_bottom = 40.0
+
+[node name="Cycle" type="Button" parent="Controls" unique_id=1994439314]
+layout_mode = 0
+offset_left = 1280.0
+offset_top = 541.0
+offset_right = 1413.0
+offset_bottom = 618.0
+toggle_mode = true
+text = "♻️"
+
+[node name="Stop" type="Button" parent="Controls" unique_id=264008089]
+layout_mode = 0
+offset_left = 1138.0
+offset_top = 541.0
+offset_right = 1271.0
+offset_bottom = 618.0
+text = "🚫"
+
+[node name="Play" type="Button" parent="Controls" unique_id=2024583826]
+layout_mode = 0
+offset_left = 1424.0
+offset_top = 541.0
+offset_right = 1557.0
+offset_bottom = 618.0
+text = "▶️"
+
+[connection signal="toggled" from="Controls/Cycle" to="Video/VideoStreamPlayer" method="_on_cycle_toggled"]
+[connection signal="pressed" from="Controls/Stop" to="Video/VideoStreamPlayer" method="_on_stop_pressed"]
+[connection signal="pressed" from="Controls/Play" to="Video/VideoStreamPlayer" method="_on_play_pressed"]
