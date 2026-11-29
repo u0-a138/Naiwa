@@ -5,6 +5,45 @@
 [sub_resource type="VideoStreamTheora" id="VideoStreamTheora_ig7tw"]
 file = "res://Assets/Naiwa.ogv"
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ig7tw"]
+bg_color = Color(0.84705883, 0.87058824, 0.9137255, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_1bvp3"]
+bg_color = Color(0.3118402, 0.34658766, 0.4159922, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lquwl"]
+bg_color = Color(0.5378912, 0.59548235, 0.7020607, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0xm2m"]
+bg_color = Color(0.84705883, 0.87058824, 0.9137255, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7mycd"]
+bg_color = Color(0.3118402, 0.34658766, 0.4159922, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_272bh"]
+bg_color = Color(0.5378912, 0.59548235, 0.7020607, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
+bg_color = Color(0.84705883, 0.87058824, 0.9137255, 1)
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5vw27"]
+bg_color = Color(0.3118402, 0.34658766, 0.4159922, 1)
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kek77"]
+bg_color = Color(0.5378912, 0.59548235, 0.7020607, 1)
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
+
 [node name="Node2D" type="Node2D" unique_id=1351239236]
 
 [node name="Video" type="Control" parent="." unique_id=1736980410]
@@ -38,47 +77,56 @@ offset_right = 1566.0
 offset_bottom = 618.0
 theme_override_font_sizes/font_size = 24
 toggle_mode = true
-text = "↻ Loop"
+text = "Loop"
 
 [node name="Stop" type="Button" parent="Controls" unique_id=264008089]
 layout_mode = 0
 offset_left = 1433.0
-offset_top = 352.0
+offset_top = 285.0
 offset_right = 1566.0
-offset_bottom = 429.0
+offset_bottom = 362.0
 theme_override_font_sizes/font_size = 24
-text = "⏸︎ Pause"
+theme_override_styles/normal = SubResource("StyleBoxFlat_ig7tw")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_1bvp3")
+theme_override_styles/hover = SubResource("StyleBoxFlat_lquwl")
+text = "Pause"
 
 [node name="Play" type="Button" parent="Controls" unique_id=2024583826]
 layout_mode = 0
 offset_left = 1433.0
-offset_top = 275.0
+offset_top = 208.0
 offset_right = 1566.0
-offset_bottom = 352.0
+offset_bottom = 285.0
 theme_override_font_sizes/font_size = 24
-text = "► Play"
+theme_override_styles/normal = SubResource("StyleBoxFlat_0xm2m")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7mycd")
+theme_override_styles/hover = SubResource("StyleBoxFlat_272bh")
+text = "Play"
 
 [node name="Replay" type="Button" parent="Controls" unique_id=924229998]
 layout_mode = 0
 offset_left = 1433.0
-offset_top = 429.0
+offset_top = 362.0
 offset_right = 1566.0
-offset_bottom = 506.0
+offset_bottom = 439.0
 theme_override_font_sizes/font_size = 24
-text = "↺ Replay"
+theme_override_styles/normal = SubResource("StyleBoxFlat_h2yge")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_5vw27")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kek77")
+text = "Replay"
 
 [node name="Mute" type="Button" parent="Controls" unique_id=1547032380]
 layout_mode = 0
 offset_left = 1433.0
-offset_top = 161.0
+offset_top = 40.0
 offset_right = 1566.0
-offset_bottom = 238.0
+offset_bottom = 117.0
 theme_override_font_sizes/font_size = 24
 toggle_mode = true
-text = "♬ Mute"
+text = "Mute"
 
-[connection signal="toggled" from="Controls/Loop" to="Video/VideoStreamPlayer" method="_on_loop_toggled"]
 [connection signal="toggled" from="Controls/Loop" to="Video/VideoStreamPlayer" method="_on_cycle_toggled"]
+[connection signal="toggled" from="Controls/Loop" to="Video/VideoStreamPlayer" method="_on_loop_toggled"]
 [connection signal="pressed" from="Controls/Stop" to="Video/VideoStreamPlayer" method="_on_stop_pressed"]
 [connection signal="pressed" from="Controls/Play" to="Video/VideoStreamPlayer" method="_on_play_pressed"]
 [connection signal="pressed" from="Controls/Replay" to="Video/VideoStreamPlayer" method="_on_replay_pressed"]
