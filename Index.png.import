@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dp8eskpr4nxj2"
-path="res://.godot/imported/Naiwa.Web.icon.png-812e09bb93d21908f0bb626f94ce4b3e.ctex"
+uid="uid://c0tx56y42lnrk"
+path="res://.godot/imported/Index.png-d64b4ea24562fad9a462f20a25ac9d46.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Releases/Web/Naiwa.Web.icon.png"
-dest_files=["res://.godot/imported/Naiwa.Web.icon.png-812e09bb93d21908f0bb626f94ce4b3e.ctex"]
+source_file="res://Releases/Web/Index.png"
+dest_files=["res://.godot/imported/Index.png-d64b4ea24562fad9a462f20a25ac9d46.ctex"]
 
 [params]
 
