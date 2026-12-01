@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://c88xar2ifhgqm"]
 
 [ext_resource type="Script" uid="uid://bm2x377qplei" path="res://video_stream_player.gd" id="2_0xm2m"]
+[ext_resource type="FontFile" uid="uid://cb7uwn2jkwt83" path="res://Releases/Font Awesome 7 Free-Solid-900.otf" id="2_h2yge"]
+[ext_resource type="FontFile" uid="uid://c55kbetn8hntb" path="res://Assets/Font Awesome 7 Free-Solid-900.otf" id="3_1bvp3"]
 
 [sub_resource type="VideoStreamTheora" id="VideoStreamTheora_ig7tw"]
 file = "res://Assets/Naiwa.ogv"
@@ -75,9 +77,10 @@ offset_left = 1433.0
 offset_top = 541.0
 offset_right = 1566.0
 offset_bottom = 618.0
+theme_override_fonts/font = ExtResource("2_h2yge")
 theme_override_font_sizes/font_size = 24
 toggle_mode = true
-text = "Loop"
+text = "Repeat"
 
 [node name="Stop" type="Button" parent="Controls" unique_id=264008089]
 layout_mode = 0
@@ -85,6 +88,7 @@ offset_left = 1433.0
 offset_top = 285.0
 offset_right = 1566.0
 offset_bottom = 362.0
+theme_override_fonts/font = ExtResource("3_1bvp3")
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_ig7tw")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_1bvp3")
@@ -97,6 +101,7 @@ offset_left = 1433.0
 offset_top = 208.0
 offset_right = 1566.0
 offset_bottom = 285.0
+theme_override_fonts/font = ExtResource("3_1bvp3")
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_0xm2m")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_7mycd")
@@ -109,11 +114,12 @@ offset_left = 1433.0
 offset_top = 362.0
 offset_right = 1566.0
 offset_bottom = 439.0
+theme_override_fonts/font = ExtResource("3_1bvp3")
 theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_h2yge")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_5vw27")
 theme_override_styles/hover = SubResource("StyleBoxFlat_kek77")
-text = "Replay"
+text = "arrow-rotate-right"
 
 [node name="Mute" type="Button" parent="Controls" unique_id=1547032380]
 layout_mode = 0
@@ -121,9 +127,10 @@ offset_left = 1433.0
 offset_top = 40.0
 offset_right = 1566.0
 offset_bottom = 117.0
+theme_override_fonts/font = ExtResource("3_1bvp3")
 theme_override_font_sizes/font_size = 24
 toggle_mode = true
-text = "Mute"
+text = "volume-mute"
 
 [connection signal="toggled" from="Controls/Loop" to="Video/VideoStreamPlayer" method="_on_loop_toggled"]
 [connection signal="pressed" from="Controls/Stop" to="Video/VideoStreamPlayer" method="_on_stop_pressed"]
