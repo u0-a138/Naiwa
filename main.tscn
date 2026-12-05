@@ -1,13 +1,14 @@
 [gd_scene format=3 uid="uid://c88xar2ifhgqm"]
 
-[ext_resource type="Script" uid="uid://bm2x377qplei" path="res://video_stream_player.gd" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://vxfc6m6hbb5k" path="res://Scripts/Video/video_stream_player.gd" id="1_5vw27"]
 [ext_resource type="FontFile" uid="uid://c4e12a3ex4gel" path="res://Fonts/Font Awesome 7 Free-Solid-900.otf" id="2_5vw27"]
-[ext_resource type="Script" uid="uid://bj3eywe2q66t" path="res://settings.gd" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://bj3eywe2q66t" path="res://Scripts/UI/Settings/settings.gd" id="3_kek77"]
 [ext_resource type="Theme" uid="uid://uvgppbnxxndj" path="res://Assets/DefaultTheme.tres" id="4_1bvp3"]
-[ext_resource type="Script" uid="uid://ker5u0ftln8c" path="res://about_slide_in.gd" id="4_7mycd"]
-[ext_resource type="Script" uid="uid://d733x4ysl60v" path="res://settings_panel_slide_in.gd" id="4_lquwl"]
+[ext_resource type="Script" uid="uid://ker5u0ftln8c" path="res://Scripts/UI/Settings/About/about_slide_in.gd" id="4_4c57u"]
 [ext_resource type="FontFile" uid="uid://d4acu1gwwvvrb" path="res://Fonts/Font Awesome 7 Brands-Regular-400.otf" id="5_5vw27"]
-[ext_resource type="Script" uid="uid://c6erlwvxj775r" path="res://toggle_about.gd" id="6_272bh"]
+[ext_resource type="Script" uid="uid://b3qwbmfebnk6b" path="res://Scripts/UI/Settings/About/github.gd" id="6_efxa6"]
+[ext_resource type="Script" uid="uid://c6erlwvxj775r" path="res://Scripts/UI/Settings/toggle_about.gd" id="8_kek77"]
+[ext_resource type="Script" uid="uid://d733x4ysl60v" path="res://Scripts/UI/Settings/settings_panel_slide_in.gd" id="9_4c57u"]
 
 [sub_resource type="VideoStreamTheora" id="VideoStreamTheora_ig7tw"]
 file = "res://Assets/Naiwa.ogv"
@@ -150,22 +151,6 @@ corner_radius_bottom_left = 25
 shadow_color = Color(0.7058824, 0.7490196, 0.827451, 0.3254902)
 shadow_size = 32
 
-[sub_resource type="GDScript" id="GDScript_5vw27"]
-script/source = "extends Button
-
-
-func _ready() -> void:
-	pass 
-
-
-func _process(delta: float) -> void:
-	pass
-
-
-func _on_pressed() -> void:
-	OS.shell_open(\"https://github.com/u0-a138/Naiwa\")
-"
-
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4c57u"]
 bg_color = Color(0.7050624, 0.7479831, 0.8269327, 1)
 corner_radius_top_left = 25
@@ -236,7 +221,7 @@ offset_bottom = 665.0
 stream = SubResource("VideoStreamTheora_ig7tw")
 autoplay = true
 expand = true
-script = ExtResource("2_0xm2m")
+script = ExtResource("1_5vw27")
 
 [node name="Controls" type="Control" parent="." unique_id=1854649622]
 layout_mode = 3
@@ -311,7 +296,7 @@ anchors_preset = 0
 offset_left = 944.0
 offset_right = 1152.0012
 offset_bottom = 648.0
-script = ExtResource("3_h2yge")
+script = ExtResource("3_kek77")
 
 [node name="About" type="Control" parent="Settings" unique_id=493102927]
 anchors_preset = 0
@@ -320,7 +305,7 @@ offset_bottom = 40.0
 
 [node name="AboutSlideIn" type="AnimationPlayer" parent="Settings/About" unique_id=1637874108]
 libraries/ = SubResource("AnimationLibrary_5vw27")
-script = ExtResource("4_7mycd")
+script = ExtResource("4_4c57u")
 
 [node name="Panel" type="Panel" parent="Settings/About" unique_id=1298898599]
 layout_mode = 0
@@ -360,7 +345,6 @@ Uoreino(u0-a138)
 Google, Adobe(NotoSans)
 FontAwasome (Icons)
 Godot (Engine)"
-scroll_active = false
 
 [node name="Github" type="Button" parent="Settings/About" unique_id=1751384477]
 layout_mode = 0
@@ -371,7 +355,7 @@ offset_bottom = 613.0
 theme_override_fonts/font = ExtResource("5_5vw27")
 theme_override_font_sizes/font_size = 24
 text = "GitHub"
-script = SubResource("GDScript_5vw27")
+script = ExtResource("6_efxa6")
 
 [node name="Panel" type="Panel" parent="Settings" unique_id=2116490730]
 layout_mode = 0
@@ -412,11 +396,11 @@ theme_override_fonts/font = ExtResource("2_5vw27")
 theme_override_font_sizes/font_size = 24
 toggle_mode = true
 text = "Info"
-script = ExtResource("6_272bh")
+script = ExtResource("8_kek77")
 
 [node name="SettingsPanelSlideIn" type="AnimationPlayer" parent="Settings" unique_id=1803884019]
 libraries/ = SubResource("AnimationLibrary_7mycd")
-script = ExtResource("4_lquwl")
+script = ExtResource("9_4c57u")
 
 [connection signal="pressed" from="Controls/OpenSettings" to="Settings" method="_on_open_settings_pressed"]
 [connection signal="pressed" from="Controls/OpenSettings" to="Settings/SettingsPanelSlideIn" method="_on_open_settings_pressed"]
@@ -425,9 +409,9 @@ script = ExtResource("4_lquwl")
 [connection signal="pressed" from="Controls/Replay" to="Video/VideoStreamPlayer" method="_on_replay_pressed"]
 [connection signal="toggled" from="Controls/Loop" to="Video/VideoStreamPlayer" method="_on_loop_toggled"]
 [connection signal="pressed" from="Settings/About/Github" to="Settings/About/Github" method="_on_pressed"]
+[connection signal="pressed" from="Settings/Close" to="Settings/About/AboutSlideIn" method="_on_close_pressed"]
 [connection signal="pressed" from="Settings/Close" to="Settings/ToggleAbout" method="_on_close_pressed"]
 [connection signal="pressed" from="Settings/Close" to="Settings/SettingsPanelSlideIn" method="_on_close_pressed"]
-[connection signal="pressed" from="Settings/Close" to="Settings/About/AboutSlideIn" method="_on_close_pressed"]
 [connection signal="toggled" from="Settings/Mute" to="Video/VideoStreamPlayer" method="_on_mute_toggled"]
-[connection signal="toggled" from="Settings/ToggleAbout" to="Settings/ToggleAbout" method="_on_toggled"]
 [connection signal="toggled" from="Settings/ToggleAbout" to="Settings/About/AboutSlideIn" method="_on_toggle_about_toggled"]
+[connection signal="toggled" from="Settings/ToggleAbout" to="Settings/ToggleAbout" method="_on_toggled"]
