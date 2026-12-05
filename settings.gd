@@ -11,7 +11,3 @@ func _process(delta: float) -> void:
 
 func _on_open_settings_pressed() -> void:
 	show()
-
-
-func _on_close_pressed() -> void:
-	hide()
