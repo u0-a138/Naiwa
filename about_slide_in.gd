@@ -17,4 +17,5 @@ func _on_toggle_about_toggled(toggled_on: bool) -> void:
 
 
 func _on_close_pressed() -> void:
-	play_backwards("slide_in")
+	if $"../../ToggleAbout".about_opened == true:
+		play_backwards("slide_in")
