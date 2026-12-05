@@ -324,6 +324,7 @@ theme_override_font_sizes/bold_font_size = 60
 bbcode_enabled = true
 text = "[b] 奶蛙 [/b]
     Powered by Godot"
+fit_content = true
 scroll_active = false
 
 [node name="Info" type="RichTextLabel" parent="Settings/About" unique_id=8169927]
@@ -345,6 +346,7 @@ Uoreino(u0-a138)
 Google, Adobe(NotoSans)
 FontAwasome (Icons)
 Godot (Engine)"
+fit_content = true
 
 [node name="Github" type="Button" parent="Settings/About" unique_id=1751384477]
 layout_mode = 0
