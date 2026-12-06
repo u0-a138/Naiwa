@@ -294,7 +294,7 @@ text = "Repeat"
 layout_mode = 3
 anchors_preset = 0
 offset_left = 944.0
-offset_right = 1152.0012
+offset_right = 1152.0018
 offset_bottom = 648.0
 script = ExtResource("3_kek77")
 
@@ -340,7 +340,7 @@ text = "[b]制作者[/b]
 Uoreino(u0-a138)
 
 [b]版本[/b]
-0.1.4
+0.4.1
 
 [b]致谢[/b]
 Google, Adobe(NotoSans)
