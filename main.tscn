@@ -57,7 +57,7 @@ length = 0.001
 tracks/0/type = "bezier"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Panel:position:x")
+tracks/0/path = NodePath("AboutBackground:position:x")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -68,7 +68,7 @@ tracks/0/keys = {
 tracks/1/type = "bezier"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("Panel:position:y")
+tracks/1/path = NodePath("AboutBackground:position:y")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -150,6 +150,13 @@ corner_radius_bottom_right = 25
 corner_radius_bottom_left = 25
 shadow_color = Color(0.7058824, 0.7490196, 0.827451, 0.3254902)
 shadow_size = 32
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dg77c"]
+bg_color = Color(0.7910502, 0.8194877, 0.88226295, 1)
+corner_radius_top_left = 25
+corner_radius_top_right = 25
+corner_radius_bottom_right = 25
+corner_radius_bottom_left = 25
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4c57u"]
 bg_color = Color(0.7050624, 0.7479831, 0.8269327, 1)
@@ -307,7 +314,7 @@ offset_bottom = 40.0
 libraries/ = SubResource("AnimationLibrary_5vw27")
 script = ExtResource("4_4c57u")
 
-[node name="Panel" type="Panel" parent="Settings/About" unique_id=1298898599]
+[node name="AboutBackground" type="Panel" parent="Settings/About" unique_id=1298898599]
 layout_mode = 0
 offset_left = 208.0
 offset_right = 632.0001
@@ -327,23 +334,31 @@ text = "[b] 奶蛙 [/b]
 fit_content = true
 scroll_active = false
 
+[node name="InfoBackground" type="Panel" parent="Settings/About" unique_id=1905195474]
+layout_mode = 0
+offset_left = 240.0
+offset_top = 184.0
+offset_right = 568.0
+offset_bottom = 506.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_dg77c")
+
 [node name="Info" type="RichTextLabel" parent="Settings/About" unique_id=8169927]
 layout_mode = 0
-offset_left = 260.40143
+offset_left = 272.00006
 offset_top = 200.0
-offset_right = 592.4014
+offset_right = 604.00006
 offset_bottom = 488.0
 theme_override_font_sizes/normal_font_size = 20
 theme_override_font_sizes/bold_font_size = 23
 bbcode_enabled = true
-text = "[b]制作者[/b]
+text = "[b]开发者[/b]
 Uoreino(u0-a138)
 
 [b]版本[/b]
 0.4.1
 
 [b]致谢[/b]
-Google, Adobe(NotoSans)
+Google, Adobe (NotoSans)
 FontAwasome (Icons)
 Godot (Engine)"
 fit_content = true
@@ -359,7 +374,7 @@ theme_override_font_sizes/font_size = 24
 text = "GitHub"
 script = ExtResource("6_efxa6")
 
-[node name="Panel" type="Panel" parent="Settings" unique_id=2116490730]
+[node name="SettingsBackground" type="Panel" parent="Settings" unique_id=2116490730]
 layout_mode = 0
 offset_left = 3.5546875
 offset_right = 211.55469
