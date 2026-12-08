@@ -18,7 +18,7 @@ func _on_loop_toggled(toggled_on: bool) -> void:
 		loop = false
 
 
-func _on_stop_pressed() -> void:
+func _on_pause_pressed() -> void:
 	paused = true
 
 
@@ -36,3 +36,13 @@ func _on_mute_toggled(toggled_on: bool) -> void:
 		volume_db = -80
 	else:
 		volume_db = 0
+
+
+func _on_easter_egg_toggled(toggled_on: bool) -> void:
+	if toggled_on:
+		speed_scale = 4
+		loop = true
+		volume_db = 24
+		paused = false
+	else:
+		speed_scale = 1

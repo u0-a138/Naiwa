@@ -2,13 +2,16 @@
 
 [ext_resource type="Script" uid="uid://vxfc6m6hbb5k" path="res://Scripts/Video/video_stream_player.gd" id="1_5vw27"]
 [ext_resource type="FontFile" uid="uid://c4e12a3ex4gel" path="res://Fonts/Font Awesome 7 Free-Solid-900.otf" id="2_5vw27"]
+[ext_resource type="Script" uid="uid://8o1jg0djbcv7" path="res://Scripts/UI/pause.gd" id="3_dg77c"]
 [ext_resource type="Script" uid="uid://bj3eywe2q66t" path="res://Scripts/UI/Settings/settings.gd" id="3_kek77"]
 [ext_resource type="Theme" uid="uid://uvgppbnxxndj" path="res://Assets/DefaultTheme.tres" id="4_1bvp3"]
 [ext_resource type="Script" uid="uid://ker5u0ftln8c" path="res://Scripts/UI/Settings/About/about_slide_in.gd" id="4_4c57u"]
 [ext_resource type="FontFile" uid="uid://d4acu1gwwvvrb" path="res://Fonts/Font Awesome 7 Brands-Regular-400.otf" id="5_5vw27"]
 [ext_resource type="Script" uid="uid://b3qwbmfebnk6b" path="res://Scripts/UI/Settings/About/github.gd" id="6_efxa6"]
+[ext_resource type="Script" uid="uid://b27u30nuay2qv" path="res://Scripts/UI/Settings/mute.gd" id="8_efxa6"]
 [ext_resource type="Script" uid="uid://c6erlwvxj775r" path="res://Scripts/UI/Settings/toggle_about.gd" id="8_kek77"]
 [ext_resource type="Script" uid="uid://d733x4ysl60v" path="res://Scripts/UI/Settings/settings_panel_slide_in.gd" id="9_4c57u"]
+[ext_resource type="Script" uid="uid://cjs6n3blppojy" path="res://Scripts/UI/Settings/easter_egg.gd" id="9_efxa6"]
 
 [sub_resource type="VideoStreamTheora" id="VideoStreamTheora_ig7tw"]
 file = "res://Assets/Naiwa.ogv"
@@ -36,6 +39,9 @@ bg_color = Color(0.3118402, 0.34658766, 0.4159922, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_lquwl"]
 bg_color = Color(0.5378912, 0.59548235, 0.7020607, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ycdy4"]
+bg_color = Color(0.78039217, 0.8156863, 0.8745098, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_h2yge"]
 bg_color = Color(0.84705883, 0.87058824, 0.9137255, 1)
@@ -226,6 +232,7 @@ offset_left = 339.0
 offset_right = 833.0
 offset_bottom = 665.0
 stream = SubResource("VideoStreamTheora_ig7tw")
+speed_scale = 4.0
 autoplay = true
 expand = true
 script = ExtResource("1_5vw27")
@@ -260,7 +267,7 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_7mycd")
 theme_override_styles/hover = SubResource("StyleBoxFlat_272bh")
 text = "Play"
 
-[node name="Stop" type="Button" parent="Controls" unique_id=264008089]
+[node name="Pause" type="Button" parent="Controls" unique_id=264008089]
 layout_mode = 0
 offset_left = 1433.0
 offset_top = 285.0
@@ -271,7 +278,9 @@ theme_override_font_sizes/font_size = 24
 theme_override_styles/normal = SubResource("StyleBoxFlat_ig7tw")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_1bvp3")
 theme_override_styles/hover = SubResource("StyleBoxFlat_lquwl")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_ycdy4")
 text = "Pause"
+script = ExtResource("3_dg77c")
 
 [node name="Replay" type="Button" parent="Controls" unique_id=924229998]
 layout_mode = 0
@@ -402,6 +411,7 @@ theme_override_fonts/font = ExtResource("2_5vw27")
 theme_override_font_sizes/font_size = 24
 toggle_mode = true
 text = "volume-mute"
+script = ExtResource("8_efxa6")
 
 [node name="ToggleAbout" type="Button" parent="Settings" unique_id=77745498]
 layout_mode = 0
@@ -415,6 +425,18 @@ toggle_mode = true
 text = "Info"
 script = ExtResource("8_kek77")
 
+[node name="EasterEgg" type="Button" parent="Settings" unique_id=390024657]
+layout_mode = 0
+offset_left = 42.0
+offset_top = 368.0
+offset_right = 175.0
+offset_bottom = 445.0
+theme_override_fonts/font = ExtResource("2_5vw27")
+theme_override_font_sizes/font_size = 24
+toggle_mode = true
+text = "ban"
+script = ExtResource("9_efxa6")
+
 [node name="SettingsPanelSlideIn" type="AnimationPlayer" parent="Settings" unique_id=1803884019]
 libraries/ = SubResource("AnimationLibrary_7mycd")
 script = ExtResource("9_4c57u")
@@ -422,7 +444,7 @@ script = ExtResource("9_4c57u")
 [connection signal="pressed" from="Controls/OpenSettings" to="Settings" method="_on_open_settings_pressed"]
 [connection signal="pressed" from="Controls/OpenSettings" to="Settings/SettingsPanelSlideIn" method="_on_open_settings_pressed"]
 [connection signal="pressed" from="Controls/Play" to="Video/VideoStreamPlayer" method="_on_play_pressed"]
-[connection signal="pressed" from="Controls/Stop" to="Video/VideoStreamPlayer" method="_on_stop_pressed"]
+[connection signal="pressed" from="Controls/Pause" to="Video/VideoStreamPlayer" method="_on_pause_pressed"]
 [connection signal="pressed" from="Controls/Replay" to="Video/VideoStreamPlayer" method="_on_replay_pressed"]
 [connection signal="toggled" from="Controls/Loop" to="Video/VideoStreamPlayer" method="_on_loop_toggled"]
 [connection signal="pressed" from="Settings/About/Github" to="Settings/About/Github" method="_on_pressed"]
@@ -432,3 +454,7 @@ script = ExtResource("9_4c57u")
 [connection signal="toggled" from="Settings/Mute" to="Video/VideoStreamPlayer" method="_on_mute_toggled"]
 [connection signal="toggled" from="Settings/ToggleAbout" to="Settings/About/AboutSlideIn" method="_on_toggle_about_toggled"]
 [connection signal="toggled" from="Settings/ToggleAbout" to="Settings/ToggleAbout" method="_on_toggled"]
+[connection signal="toggled" from="Settings/EasterEgg" to="Video/VideoStreamPlayer" method="_on_easter_egg_toggled"]
+[connection signal="toggled" from="Settings/EasterEgg" to="Controls/Pause" method="_on_easter_egg_toggled"]
+[connection signal="toggled" from="Settings/EasterEgg" to="Settings/Mute" method="_on_easter_egg_toggled"]
+[connection signal="toggled" from="Settings/EasterEgg" to="Settings/EasterEgg" method="_on_toggled"]
