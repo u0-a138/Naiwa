@@ -5,6 +5,9 @@ func _ready() -> void:
 	stream_position = 0.0
 	paused = true
 	loop = false
+	volume_db = 0
+	speed_scale = 1
+
 
 func _process(delta: float) -> void:
 	pass

@@ -232,7 +232,6 @@ offset_left = 339.0
 offset_right = 833.0
 offset_bottom = 665.0
 stream = SubResource("VideoStreamTheora_ig7tw")
-speed_scale = 4.0
 autoplay = true
 expand = true
 script = ExtResource("1_5vw27")
@@ -364,7 +363,7 @@ text = "[b]开发者[/b]
 Uoreino(u0-a138)
 
 [b]版本[/b]
-0.4.1
+0.5.1
 
 [b]致谢[/b]
 Google, Adobe (NotoSans)
